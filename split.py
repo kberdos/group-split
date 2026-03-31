@@ -27,6 +27,7 @@ def calculate_split(n, transactions):
     heapq.heapify(owed)
     for id in amounts.keys():
         amt = amounts[id]
+        amt = round(amt, 2)
         if amt < 0:  # owes
             heapq.heappush(owes, (amt, id))
         elif amt > 0:  # owed
